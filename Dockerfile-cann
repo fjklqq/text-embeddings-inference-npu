@@ -1,0 +1,37 @@
+FROM rust:1.83.0 as router-builder
+WORKDIR /
+
+COPY backends backends
+COPY core /core
+COPY router router
+COPY Cargo.toml ./
+COPY Cargo.lock ./
+
+ENV PATH="$PATH:~/.cargo/bin/"
+ENV PATH="$PATH=/usr/local/lib/python3.10/dist-packages/torch/bin:$PATH"
+
+RUN apt update && apt install --no-install-recommends -y protobuf-compiler
+RUN cargo install --path router -F python -F http --no-default-features
+
+FROM mindie:1.0.0-aarch64-800I-A2 as base
+
+RUN apt install -y gcc make build-essential &&\
+    pip install --upgrade pip
+
+COPY backends /usr/local/text-embeddings-inference/backends
+RUN cd /usr/local/text-embeddings-inference/backends/python/server && make install &&\
+    pip install transformers==4.44.0 --force-reinstall &&\
+    pip install numpy==1.26.4 --force-reinstall
+
+COPY --from=router-builder /usr/local/cargo/bin/text-embeddings-router /usr/local/bin/text-embeddings-router
+
+FROM base
+
+ENV HUGGINGFACE_HUB_CACHE=/data \
+    PORT=80 \
+    TEI_NPU_DEVICE=0
+
+EXPOSE 80
+
+ENTRYPOINT ["text-embeddings-router"]
+CMD ["--json-output"]
