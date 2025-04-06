@@ -4,6 +4,10 @@
 
 </div>
 
+[![][github-release-shield]][github-release-link]
+[![][docker-release-shield]][docker-release-link]
+[![][docker-size-shield]][docker-release-link]
+
 ## Get Started
 
 ### Build
@@ -41,4 +45,9 @@ TEI_NPU_BACKEND=atb TEI_COVER_REMOTE_CODE=true text-embeddings-inference --model
 
 
 
+[github-release-shield]: https://img.shields.io/github/v/release/fjklqq/text-embeddings-inference-npu?color=369eff&labelColor=black&logo=github&style=flat-square
+[github-release-link]: https://github.com/fjklqq/text-embeddings-inference-npu/releases
 
+[docker-release-link]: https://hub.docker.com/r/fjklqq/text-embeddings-inference
+[docker-release-shield]: https://img.shields.io/docker/v/fjklqq/text-embeddings-inference?color=369eff&label=docker&labelColor=black&logo=docker&logoColor=white&style=flat-square
+[docker-size-shield]: https://img.shields.io/docker/image-size/fjklqq/text-embeddings-inference?color=369eff&labelColor=black&style=flat-square
