@@ -1,3 +1,5 @@
+
+
 <div align="center">
 
 # Text Embeddings Inference Ascend Plugin
@@ -35,7 +37,7 @@ TEI_NPU_BACKEND=mindietorch text-embeddings-inference --model-id $model
 ```
 
 
-### MindIE Torch 后端
+### ATB 后端
 
 参考[选择ATB作为模型后端](https://www.hiascend.com/document/detail/zh/mindie/100/mindieservice/Thirdpartyservitization/mindie_openthird_0034.html)
 
